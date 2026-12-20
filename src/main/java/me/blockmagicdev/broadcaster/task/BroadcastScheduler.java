@@ -24,12 +24,12 @@ public class BroadcastScheduler extends Task{
 
     @Override
     public void onRun(int i) {
-        messagesSize += 1;
-        String prefix = this.plugin.getProvider().getPrefix();
-        String message = prefix + Provider.MESSAGE_LIST.get(messagesSize);
-        if (messagesSize == Provider.MESSAGE_LIST.size() - 1) {
-            messagesSize = -1;
+        if (Provider.MESSAGE_LIST == null || Provider.MESSAGE_LIST.isEmpty()) {
+            return;
         }
+        messagesSize = (messagesSize + 1) % Provider.MESSAGE_LIST.size();
+        String prefix = this.plugin.getProvider().getPrefix();
+        String message = (prefix != null ? prefix : "") + Provider.MESSAGE_LIST.get(messagesSize);
         Server.getInstance().broadcastMessage(message);
     }
 }
