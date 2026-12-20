@@ -13,7 +13,9 @@ public class MainClass extends PluginBase {
         saveDefaultConfig();
         this.provider = new Provider(this);
         this.provider.initConfig();
-        this.getServer().getScheduler().scheduleRepeatingTask(this, new BroadcastScheduler(this), 20 * this.getProvider().getMessageInterval(), true);
+        Integer interval = this.getProvider().getMessageInterval();
+        int seconds = (interval != null && interval > 0) ? interval : 60;
+        this.getServer().getScheduler().scheduleRepeatingTask(this, new BroadcastScheduler(this), 20 * seconds, false);
     }
 
     public Provider getProvider(){
